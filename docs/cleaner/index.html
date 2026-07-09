@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Text Cleaner — free online normalizer</title>
+  <meta name="description" content="Clean messy text: quotes, spaces, blank lines, optional lowercase. Free browser tool." />
+  <style>
+    :root { --bg:#0b1020; --card:#141b2d; --text:#e8eefc; --muted:#9aa8c7; --accent:#6ea8ff; --ok:#3dd68c; --border:#243152; }
+    * { box-sizing:border-box; } body { margin:0; font-family:system-ui,Segoe UI,Roboto,sans-serif; background:radial-gradient(900px 400px at 80% 0%,#1a2744,var(--bg)); color:var(--text); }
+    .wrap { max-width:860px; margin:0 auto; padding:32px 16px 70px; }
+    a { color:var(--accent); } h1 { margin:0 0 8px; font-size:1.7rem; } .sub { color:var(--muted); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-top:14px; }
+    textarea { width:100%; min-height:140px; background:#0d1424; border:1px solid var(--border); color:var(--text); border-radius:10px; padding:10px 12px; font:inherit; resize:vertical; }
+    .checks { display:flex; flex-wrap:wrap; gap:12px; margin:12px 0; color:var(--muted); font-size:.92rem; }
+    .checks label { display:flex; gap:6px; align-items:center; color:var(--text); cursor:pointer; }
+    button { background:var(--accent); color:#061018; border:0; font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer; margin-right:8px; }
+    button.sec { background:transparent; color:var(--accent); border:1px solid #3a5f9a; }
+    .meta { color:var(--muted); font-size:.88rem; margin-top:8px; }
+    .price { color:var(--ok); font-weight:700; margin-top:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../">← All tools</a></p>
+    <h1>Text Cleaner</h1>
+    <p class="sub">Normalize messy copy for docs, TTS, CMS paste, and LLM prompts.</p>
+    <div class="card">
+      <textarea id="t">“Smart quotes” and   double   spaces…
+
+Line three has a trailing space.  
+Windows line breaks too.
+
+
+Extra blank lines above.</textarea>
+      <div class="checks">
+        <label><input type="checkbox" id="quotes" checked /> fix quotes/dashes</label>
+        <label><input type="checkbox" id="spaces" checked /> collapse spaces</label>
+        <label><input type="checkbox" id="blanks" checked /> collapse blank lines</label>
+        <label><input type="checkbox" id="trim" checked /> trim lines</label>
+        <label><input type="checkbox" id="lower" /> lowercase</label>
+        <label><input type="checkbox" id="dedupe" /> dedupe lines</label>
+      </div>
+      <button id="run" type="button">Clean</button>
+      <button id="copy" class="sec" type="button">Copy</button>
+      <button id="dl" class="sec" type="button">Download</button>
+      <div class="meta" id="stats"></div>
+      <textarea id="out" readonly style="margin-top:12px;min-height:160px"></textarea>
+    </div>
+    <p class="price">Free · Pack with batch CLI notes $7 · <a href="https://github.com/sophiacute2024-crypto/sellable-tools/issues/new?template=order.md">Order</a></p>
+  </div>
+  <script>
+    function clean(text, o) {
+      text = (text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      if (o.quotes) {
+        const map = { "\u201c":'"',"\u201d":'"',"\u2018":"'","\u2019":"'","\u2013":"-","\u2014":"-","\u00a0":" " };
+        for (const [a,b] of Object.entries(map)) text = text.split(a).join(b);
+      }
+      if (o.spaces) text = text.replace(/[ \t]+/g, " ");
+      if (o.trim) text = text.split("\n").map(l => l.trim()).join("\n");
+      if (o.blanks) text = text.replace(/\n{3,}/g, "\n\n");
+      if (o.lower) text = text.toLowerCase();
+      if (o.dedupe) {
+        const seen = new Set();
+        text = text.split("\n").filter(l => {
+          if (seen.has(l)) return false;
+          seen.add(l); return true;
+        }).join("\n");
+      }
+      return text.trim();
+    }
+    function run() {
+      const o = {
+        quotes: quotes.checked, spaces: spaces.checked, blanks: blanks.checked,
+        trim: trim.checked, lower: lower.checked, dedupe: dedupe.checked
+      };
+      const raw = t.value;
+      const out = clean(raw, o);
+      document.getElementById("out").value = out;
+      stats.textContent = `${raw.length} → ${out.length} chars · Δ ${raw.length - out.length}`;
+    }
+    const t = document.getElementById("t");
+    const stats = document.getElementById("stats");
+    ["quotes","spaces","blanks","trim","lower","dedupe"].forEach(id => window[id] = document.getElementById(id));
+    document.getElementById("run").onclick = run;
+    document.getElementById("copy").onclick = async () => { await navigator.clipboard.writeText(document.getElementById("out").value); stats.textContent += " · copied"; };
+    document.getElementById("dl").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([document.getElementById("out").value], {type:"text/plain"}));
+      a.download = "cleaned.txt"; a.click();
+    };
+    run();
+  </script>
+</body>
+</html>

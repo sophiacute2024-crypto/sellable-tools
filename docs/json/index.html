@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>JSON Formatter — free online</title>
+<meta name="description" content="Free JSON format/validate tool in browser. Part of micro tools hub."/>
+<style>
+:root{--bg:#0b1020;--card:#141b2d;--text:#e8eefc;--muted:#9aa8c7;--accent:#6ea8ff;--ok:#3dd68c;--border:#243152;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(800px 400px at 20% 0%,#1a2744,var(--bg));color:var(--text)}
+.wrap{max-width:860px;margin:0 auto;padding:32px 16px 70px}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+textarea{width:100%;min-height:180px;background:#0d1424;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:.88rem}
+button{background:var(--accent);color:#061018;border:0;font-weight:700;padding:10px 14px;border-radius:10px;cursor:pointer;margin:8px 8px 0 0}
+button.sec{background:transparent;color:var(--accent);border:1px solid #3a5f9a}
+.meta{color:var(--muted);margin-top:8px;font-size:.9rem}.err{color:var(--bad)}.ok{color:var(--ok)}
+</style></head><body>
+<div class="wrap">
+<p><a href="../">← All tools</a></p>
+<h1>JSON Formatter</h1>
+<p style="color:var(--muted)">Format / validate JSON in your browser. No upload.</p>
+<div class="card">
+<textarea id="t">{"hello":"world","n":1,"arr":[true,false]}</textarea>
+<button id="fmt" type="button">Format</button>
+<button id="min" class="sec" type="button">Minify</button>
+<button id="copy" class="sec" type="button">Copy</button>
+<div class="meta" id="m"></div>
+</div>
+<p style="color:var(--ok);font-weight:700">Free · Part of tools hub</p>
+</div>
+<script>
+const t=document.getElementById('t'), m=document.getElementById('m');
+function parse(){return JSON.parse(t.value)}
+document.getElementById('fmt').onclick=()=>{try{t.value=JSON.stringify(parse(),null,2);m.className='meta ok';m.textContent='Valid JSON · formatted'}catch(e){m.className='meta err';m.textContent=e.message}};
+document.getElementById('min').onclick=()=>{try{t.value=JSON.stringify(parse());m.className='meta ok';m.textContent='Valid JSON · minified'}catch(e){m.className='meta err';m.textContent=e.message}};
+document.getElementById('copy').onclick=async()=>{await navigator.clipboard.writeText(t.value);m.textContent+=' · copied'};
+</script></body></html>

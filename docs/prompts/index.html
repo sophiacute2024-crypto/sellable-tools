@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Prompt Pack — free samples + full pack $9</title>
+  <meta name="description" content="Free AI prompts for freelancers: proposals, product copy, bug reports. Full pack $9." />
+  <style>
+    :root { --bg:#0b1020; --card:#141b2d; --text:#e8eefc; --muted:#9aa8c7; --accent:#6ea8ff; --ok:#3dd68c; --border:#243152; }
+    * { box-sizing:border-box; } body { margin:0; font-family:system-ui,Segoe UI,Roboto,sans-serif; background:radial-gradient(900px 400px at 50% 0%,#1a2744,var(--bg)); color:var(--text); }
+    .wrap { max-width:860px; margin:0 auto; padding:32px 16px 70px; }
+    a { color:var(--accent); } h1 { margin:0 0 8px; } .sub { color:var(--muted); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin:12px 0; }
+    pre { background:#0d1424; padding:12px; border-radius:10px; overflow:auto; white-space:pre-wrap; font-size:.88rem; color:#cfe0ff; }
+    button { background:var(--accent); color:#061018; border:0; font-weight:700; padding:8px 12px; border-radius:8px; cursor:pointer; margin-top:8px; }
+    .price { color:var(--ok); font-weight:800; font-size:1.1rem; }
+    .locked { opacity:.85; border-style:dashed; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../">← All tools</a></p>
+    <h1>AI Prompt Pack</h1>
+    <p class="sub">Copy-paste prompts for freelancers and indie makers. 5 free below. Full pack (25+) = <span class="price">$9</span>.</p>
+
+    <div class="card">
+      <h3>1. Short freelance proposal</h3>
+      <pre id="p1">You are helping me write a concise freelance proposal.
+
+Job title: {{TITLE}}
+Client need (paste): {{NEED}}
+My edge: Python automation, TTS text prep, fast delivery
+
+Write:
+- 4-6 sentence proposal
+- 3-step plan
+- delivery time estimate
+- one clarifying question
+Tone: professional, no fluff.</pre>
+      <button type="button" data-copy="p1">Copy</button>
+    </div>
+
+    <div class="card">
+      <h3>2. Product landing bullets</h3>
+      <pre id="p2">Rewrite this product into 5 benefit bullets + 1-line hero.
+Audience: {{AUDIENCE}}
+Product notes: {{NOTES}}
+Rules: concrete outcomes, no hype words like revolutionary.</pre>
+      <button type="button" data-copy="p2">Copy</button>
+    </div>
+
+    <div class="card">
+      <h3>3. Bug report (developer)</h3>
+      <pre id="p3">Turn these notes into a clear GitHub issue:
+{{NOTES}}
+
+Sections: Summary, Steps to reproduce, Expected, Actual, Environment, Severity.</pre>
+      <button type="button" data-copy="p3">Copy</button>
+    </div>
+
+    <div class="card">
+      <h3>4. TTS script rewrite (any language)</h3>
+      <pre id="p4">Rewrite for spoken TTS. Short sentences. Expand numbers and dates into words in {{LANGUAGE}}.
+Keep meaning. Output plain text only.
+Input:
+{{TEXT}}</pre>
+      <button type="button" data-copy="p4">Copy</button>
+    </div>
+
+    <div class="card">
+      <h3>5. Cold email (service offer)</h3>
+      <pre id="p5">Write a 90-word cold email offering {{SERVICE}} to {{ROLE}} at a {{INDUSTRY}} company.
+CTA: 15-min call or reply with a file sample.
+No fake personalization. One soft proof line.</pre>
+      <button type="button" data-copy="p5">Copy</button>
+    </div>
+
+    <div class="card locked">
+      <h3>Full pack ($9) — 20 more prompts</h3>
+      <p style="color:var(--muted)">Includes: Upwork/PPH proposals, changelog, pricing page, SEO title sets, support macros, code review checklist, VN↔EN microcopy, batch content outlines…</p>
+      <p class="price">$9 one-time</p>
+      <a href="https://github.com/sophiacute2024-crypto/sellable-tools/issues/new?template=order.md" style="display:inline-block;background:var(--accent);color:#061018;font-weight:700;padding:10px 14px;border-radius:10px;text-decoration:none">Buy full pack</a>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.onclick = async () => {
+        const id = btn.getAttribute("data-copy");
+        await navigator.clipboard.writeText(document.getElementById(id).textContent);
+        btn.textContent = "Copied";
+        setTimeout(() => btn.textContent = "Copy", 1200);
+      };
+    });
+  </script>
+</body>
+</html>
